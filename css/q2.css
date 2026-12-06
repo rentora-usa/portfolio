@@ -1,0 +1,180 @@
+/* =========================================================
+   QUARTER 2 additions. Loaded after style.css and uses its
+   variables (--cyan, --pink, --gold, --dusk, ...).
+   Everything here is scoped to the boss fight.
+   ========================================================= */
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- boss stage ---------- */
+
+.stage--boss {
+  border-left-color: var(--pink);
+}
+.stage--boss[data-done="true"] { border-left-color: var(--leaf); }
+.stage--boss .stage__tag { background: var(--pink); }
+
+.boss-status {
+  display: inline-block;
+  margin: 4px 0 0;
+  padding: 6px 10px;
+  font-family: "Press Start 2P", monospace;
+  font-size: 9px;
+  color: var(--night);
+  background: var(--pink);
+}
+.stage--boss[data-done="true"] .boss-status { background: var(--leaf); }
+
+/* ---------- arcade cabinet ---------- */
+
+.arcade {
+  margin: 26px auto 0;
+  max-width: 480px;
+  scroll-margin-top: 84px;   /* clears the sticky header when the game starts */
+}
+
+.arcade__prompt {
+  background: #0e0b28;
+  border: var(--px) solid var(--paper);
+  padding: 12px 14px;
+  margin: 0 0 22px;
+  max-width: none;
+  min-height: 3.4em;
+  font-size: 24px;
+  line-height: 1.25;
+  display: flex;
+  align-items: center;
+}
+
+.arcade__screen {
+  position: relative;
+  width: fit-content;       /* hugs the canvas when the canvas is capped by window height */
+  max-width: 100%;
+  margin: 0 auto;
+  background: #0e0b28;
+  box-shadow:
+    0 -8px var(--cyan), 0 8px var(--cyan),
+    -8px 0 var(--cyan), 8px 0 var(--cyan);
+}
+
+#g-canvas {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  /* never taller than the window, so the ship is always on screen */
+  max-height: max(360px, calc(100vh - 200px));
+  image-rendering: pixelated;
+  background: #0e0b28;
+  touch-action: none;
+}
+#g-canvas:focus-visible { outline: var(--px) solid var(--gold); outline-offset: 10px; }
+
+.arcade__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 4px;
+  padding: 18px;
+  background: rgba(14, 11, 40, .93);
+  overflow-y: auto;
+}
+.arcade__overlay[hidden] { display: none; }
+.arcade__overlay h3 { font-size: 15px; color: var(--gold); margin: 0 0 8px; }
+.arcade__overlay p { margin: 0 auto 6px; font-size: 21px; line-height: 1.3; }
+
+.arcade__list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  width: 100%;
+  text-align: left;
+  font-size: 19px;
+  line-height: 1.25;
+  max-height: 150px;
+  overflow-y: auto;
+}
+.arcade__list[hidden] { display: none; }
+.arcade__list li {
+  padding: 5px 8px;
+  margin-bottom: 4px;
+  background: #1b1544;
+  border-left: var(--px) solid var(--pink);
+}
+.arcade__list b { color: var(--cyan); font-weight: normal; }
+
+.arcade__feedback {
+  min-height: 3.2em;
+  margin: 18px auto 0;
+  max-width: none;
+  padding-left: 12px;
+  border-left: 8px solid var(--stone);
+  font-size: 21px;
+  line-height: 1.25;
+}
+.arcade__feedback:empty { border-left-color: transparent; }
+.arcade__feedback[data-kind="good"] { border-left-color: var(--leaf); }
+.arcade__feedback[data-kind="bad"]  { border-left-color: var(--pink); }
+
+/* ---------- touch pad ---------- */
+
+.arcade__pad {
+  display: flex;
+  gap: 12px;
+  margin-top: 6px;
+}
+.pad-btn {
+  flex: 1;
+  padding: 16px 0;
+  font-family: "Press Start 2P", monospace;
+  font-size: 12px;
+  color: var(--paper);
+  background: #191340;
+  border: var(--px) solid var(--stone);
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.pad-btn:active { background: #2b2160; }
+.pad-btn--fire { flex: 1.5; background: var(--pink); color: var(--night); border-color: #a8264f; }
+.pad-btn--fire:active { background: #ff7aa6; }
+
+.arcade__keys {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 16px;
+  margin: 18px 0 0;
+  font-size: 19px;
+  color: var(--muted);
+}
+.arcade__keys dt { color: var(--cyan); }
+.arcade__keys dd { margin: 0; }
+
+@media (max-width: 640px) {
+  .arcade { scroll-margin-top: 150px; }   /* the header wraps to three rows on a phone */
+  .arcade__prompt { font-size: 22px; }
+  .arcade__overlay p { font-size: 19px; }
+
+  /* tables inside stages: keep three columns on a phone without side-scrolling */
+  .stage th, .stage td {
+    padding: 8px 6px;
+    overflow-wrap: anywhere;
+  }
+  .stage td { font-size: 18px; line-height: 1.2; }
+  .stage th { font-size: 7px; }
+}

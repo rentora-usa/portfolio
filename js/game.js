@@ -1,16 +1,58 @@
 /* =========================================================
-   ENGLISH QUEST — game logic
+   ENGLISH QUEST — game logic (v2, Quarter 2 added)
    Handles: the save file, XP, stage completion, level
-   unlocking, and the (optional) sound effects.
+   unlocking, and the optional sound effects.
+
+   The three blocks marked CONFIG are the only things you
+   normally need to edit.
    ========================================================= */
 
 (function () {
   "use strict";
 
+  /* ---------- CONFIG 1: stages in each quarter ---------------------------
+     Every id must match a data-stage="..." value on that quarter's page.
+     The XP bar and the level unlocks count these.
+  --------------------------------------------------------------------- */
+
+  var QUARTERS = {
+    q1: ["q1-formal", "q1-informal", "q1-sharp", "q1-stretch"],
+    q2: ["q2-formal", "q2-informal", "q2-sharp", "q2-stretch", "q2-boss"]
+  };
+
+  /* ---------- CONFIG 2: which quarters are built --------------------------
+     true  = the level is real. It opens once the quarter before it is cleared.
+     false = still "in development".
+     Flip q3 to true when you finish Quarter 3.
+  --------------------------------------------------------------------- */
+
+  var LIVE = { q1: true, q2: true, q3: false, q4: false };
+
+  /* ---------- CONFIG 3: what you have finished ---------------------------
+     Every visitor has their own save file, and a new visitor starts with
+     nothing cleared. That would show your teacher a locked Level 2.
+     Stages listed here as true start cleared for everyone. A visitor's own
+     clicks still override them. Flip a stage to true when it is really done,
+     then upload the site again.
+  --------------------------------------------------------------------- */
+
+  var AUTHOR_CLEARED = {
+    "q1-formal": true,
+    "q1-informal": true,
+    "q1-sharp": true,
+    "q1-stretch": true,
+
+    "q2-formal": false,
+    "q2-informal": false,
+    "q2-sharp": false,
+    "q2-stretch": false,
+    "q2-boss": false
+  };
+
   /* ---------- save file -------------------------------------------------
      Uses localStorage when the browser allows it. Opening the site straight
      off the hard drive can block storage, so we fall back to memory and the
-     page still works — progress just resets on reload.
+     page still works. Progress just resets on reload.
   --------------------------------------------------------------------- */
 
   var KEY = "englishquest.save";
@@ -40,15 +82,15 @@
     try {
       window.localStorage.setItem(KEY, JSON.stringify(data));
     } catch (e) {
-      /* storage full or blocked — keep going with the in-memory copy */
+      /* storage full or blocked: keep going with the in-memory copy */
     }
   }
 
   var save = loadSave();
 
   /* ---------- sound -----------------------------------------------------
-     Off until the visitor turns it on. Three short square-wave blips made
-     with the Web Audio API, so there are no audio files to ship.
+     Off until the visitor turns it on. Short square-wave blips made with
+     the Web Audio API, so there are no audio files to ship.
   --------------------------------------------------------------------- */
 
   var audio = null;
@@ -68,7 +110,7 @@
       gain.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + ms / 1000);
       osc.stop(audio.currentTime + ms / 1000);
     } catch (e) {
-      /* no audio available — silent is fine */
+      /* no audio available: silent is fine */
     }
   }
 
@@ -79,17 +121,11 @@
     locked: function () { blip(160, 180); }
   };
 
-  /* ---------- stages ----------------------------------------------------
-     Every stage on a quarter page carries data-stage="q1-formal" etc.
-     Completing all the stages in a quarter unlocks the next one.
-  --------------------------------------------------------------------- */
-
-  var QUARTERS = {
-    q1: ["q1-formal", "q1-informal", "q1-sharp", "q1-stretch", "q1-journal"]
-  };
+  /* ---------- stage bookkeeping ----------------------------------------- */
 
   function isDone(id) {
-    return save[id] === true;
+    if (typeof save[id] === "boolean") return save[id];
+    return AUTHOR_CLEARED[id] === true;
   }
 
   function quarterCleared(q) {
@@ -108,6 +144,7 @@
   function paintHud() {
     var total = 0, done = 0;
     Object.keys(QUARTERS).forEach(function (q) {
+      if (!LIVE[q]) return;
       total += QUARTERS[q].length;
       done += countDone(q);
     });
@@ -124,7 +161,31 @@
     if (score) score.textContent = String(done * 1250).padStart(6, "0");
   }
 
-  /* ---------- stage buttons ---------------------------------------------- */
+  /* ---------- stages on a quarter page ----------------------------------- */
+
+  var stageViews = [];
+
+  function paintStage(v) {
+    var done = isDone(v.id);
+    v.el.setAttribute("data-done", done ? "true" : "false");
+    if (v.btn) {
+      v.btn.setAttribute("aria-pressed", done ? "true" : "false");
+      v.btn.textContent = done ? "Cleared" : "Mark cleared";
+    }
+  }
+
+  function paintGates() {
+    var gated = document.querySelectorAll("[data-needs]");
+    Array.prototype.forEach.call(gated, function (el) {
+      el.hidden = quarterCleared(el.getAttribute("data-needs"));
+    });
+  }
+
+  function refresh() {
+    stageViews.forEach(paintStage);
+    paintGates();
+    paintHud();
+  }
 
   function wireStages() {
     var stages = document.querySelectorAll("[data-stage]");
@@ -132,25 +193,18 @@
     Array.prototype.forEach.call(stages, function (stage) {
       var id = stage.getAttribute("data-stage");
       var btn = stage.querySelector("[data-complete]");
-      if (!btn) return;
+      var view = { el: stage, id: id, btn: btn };
+      stageViews.push(view);
 
-      function paint() {
-        var done = isDone(id);
-        stage.setAttribute("data-done", done ? "true" : "false");
-        btn.setAttribute("aria-pressed", done ? "true" : "false");
-        btn.textContent = done ? "Cleared" : "Mark cleared";
+      if (btn) {
+        btn.addEventListener("click", function () {
+          var next = !isDone(id);
+          save[id] = next;
+          writeSave(save);
+          refresh();
+          if (next) { sfx.complete(); } else { sfx.move(); }
+        });
       }
-
-      btn.addEventListener("click", function () {
-        var next = !isDone(id);
-        save[id] = next;
-        writeSave(save);
-        paint();
-        paintHud();
-        if (next) { sfx.complete(); } else { sfx.move(); }
-      });
-
-      paint();
     });
   }
 
@@ -161,39 +215,46 @@
 
     Array.prototype.forEach.call(nodes, function (node) {
       var level = node.getAttribute("data-level");
-      var needs = node.getAttribute("data-requires");
+      var num = parseInt(level.replace("q", ""), 10);
+      var prev = "q" + (num - 1);
       var status = node.querySelector(".node__status");
+      var note = document.querySelector("[data-locked-note]");
 
-      // Quarter 1 is always open. Later quarters are still being built,
-      // so they stay locked and say so.
-      var open = level === "q1";
+      var built = LIVE[level] === true;
+      var open = built && (num === 1 || quarterCleared(prev));
 
       if (open) {
         node.classList.add("node--open");
         if (status) {
-          status.textContent = quarterCleared("q1")
-            ? "Cleared \u2014 " + countDone("q1") + "/5"
-            : "Open \u2014 " + countDone("q1") + "/5 stages";
+          var n = countDone(level);
+          var t = QUARTERS[level].length;
+          status.textContent = quarterCleared(level)
+            ? "Cleared — " + n + "/" + t
+            : "Open — " + n + "/" + t + " stages";
         }
         node.addEventListener("mouseenter", sfx.move);
         node.addEventListener("click", sfx.select);
-      } else {
-        node.classList.add("node--locked");
-        node.setAttribute("aria-disabled", "true");
-        if (status) {
-          status.textContent = needs && quarterCleared(needs)
-            ? "In development"
-            : "In development";
-        }
+        return;
+      }
+
+      node.classList.add("node--locked");
+      node.setAttribute("aria-disabled", "true");
+
+      if (built) {
+        // The level exists, but the quarter before it is not finished.
+        if (status) status.textContent = "Locked — clear Level " + (num - 1);
         node.addEventListener("mouseenter", function () {
-          var note = document.querySelector("[data-locked-note]");
-          if (note) {
-            note.textContent =
-              "Level " + level.replace("q", "") +
-              " is in development. Quarter " +
-              (parseInt(level.replace("q", ""), 10) - 1) +
-              " has to be cleared first anyway.";
-          }
+          if (note) note.textContent = "Clear every stage in Quarter " + (num - 1) + " to unlock Level " + num + ".";
+        });
+        node.addEventListener("click", function (e) {
+          e.preventDefault();
+          sfx.locked();
+          if (note) note.textContent = "Clear every stage in Quarter " + (num - 1) + " to unlock Level " + num + ".";
+        });
+      } else {
+        if (status) status.textContent = "In development";
+        node.addEventListener("mouseenter", function () {
+          if (note) note.textContent = "Level " + num + " is in development.";
         });
         node.addEventListener("click", sfx.locked);
       }
@@ -228,12 +289,36 @@
     var btn = document.querySelector("[data-reset]");
     if (!btn) return;
     btn.addEventListener("click", function () {
-      if (!window.confirm("Erase your progress and start the quarter over?")) return;
-      save = { sound: soundOn };
+      if (!window.confirm("Erase your progress and start over?")) return;
+      var fresh = { sound: soundOn };
+      // Write an explicit false for every stage so the author defaults
+      // do not bring cleared stages back.
+      Object.keys(QUARTERS).forEach(function (q) {
+        QUARTERS[q].forEach(function (id) { fresh[id] = false; });
+      });
+      save = fresh;
       writeSave(save);
       window.location.reload();
     });
   }
+
+  /* ---------- small public API for the Quarter 2 game ----------------------
+     q2-game.js uses this to clear the boss stage, save a high score, and
+     play sounds, so the whole site shares one save file.
+  --------------------------------------------------------------------- */
+
+  window.EQ = {
+    isDone: isDone,
+    setDone: function (id, value) {
+      save[id] = !!value;
+      writeSave(save);
+      refresh();
+    },
+    get: function (key) { return save[key]; },
+    set: function (key, value) { save[key] = value; writeSave(save); },
+    blip: blip,
+    sfx: sfx
+  };
 
   /* ---------- boot --------------------------------------------------------- */
 
@@ -242,6 +327,6 @@
     wireMap();
     wireSound();
     wireReset();
-    paintHud();
+    refresh();
   });
 })();

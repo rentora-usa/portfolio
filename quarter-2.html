@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Level 2: Quarter 2 — English Quest</title>
-<meta name="description" content="Quarter 2 of the portfolio. Still in development.">
+<meta name="description" content="Quarter 2 of the portfolio: formal essays, classwork, SAT prep, the learning curve, and a playable boss fight.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%2316123a'/%3E%3Crect x='2' y='1' width='4' height='6' fill='%23ffcb3d'/%3E%3Crect x='1' y='2' width='6' height='4' fill='%23ffcb3d'/%3E%3Crect x='3' y='3' width='2' height='2' fill='%23a8801f'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/q2.css">
 </head>
 <body>
 
@@ -19,12 +20,13 @@
   <span class="xp">
     <span>XP</span>
     <span class="xp__track"><span class="xp__fill" data-xp-fill></span></span>
-    <span data-xp-label>0/5</span>
+    <span data-xp-label>0/10</span>
   </span>
   <button class="soundtoggle" type="button" data-sound aria-pressed="false">SFX off</button>
   <nav aria-label="Main">
     <a href="index.html">Map</a>
     <a href="quarter-1.html">Q1</a>
+    <a href="quarter-2.html" aria-current="page">Q2</a>
     <a href="sports.html">Sports</a>
     <a href="coding.html">Coding</a>
     <a href="journal.html">Journal</a>
@@ -34,41 +36,212 @@
 
 <main class="wrap stack">
 
-  <section style="text-align:center;padding:40px 12px 10px;">
-    <svg viewBox="0 0 16 16" shape-rendering="crispEdges" style="width:120px;height:120px;" role="img" aria-label="Locked padlock">
-      <rect x="5" y="1" width="6" height="1" fill="#a79ddb"/>
-      <rect x="4" y="2" width="1" height="5" fill="#a79ddb"/>
-      <rect x="11" y="2" width="1" height="5" fill="#a79ddb"/>
-      <rect x="3" y="7" width="10" height="7" fill="#3b2f6e"/>
-      <rect x="3" y="7" width="10" height="1" fill="#5a4a9e"/>
-      <rect x="7" y="9" width="2" height="3" fill="#16123a"/>
+  <section>
+    <p class="ui" style="font-size:9px;color:var(--muted);"><a href="index.html">&#8592; Overworld</a></p>
+    <h1>Level 2 &mdash; Quarter 2</h1>
+    <p>Same four rubric stages as Level 1, plus something new: Stage&nbsp;5 is a boss fight you can actually play. Its questions come from the quizzes my group writes, so every round is SAT prep.</p>
+  </section>
+
+  <!-- Shown only while Level 1 is not cleared. game.js toggles the hidden attribute. -->
+  <div class="panel panel--warn" data-needs="q1" hidden>
+    <h2 class="ui">Level 1 isn&rsquo;t cleared yet</h2>
+    <p>You can look around, but the overworld keeps this level locked until every Level 1 stage is cleared.</p>
+  </div>
+
+  <div class="dialogue">
+    <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="3" y="2" width="10" height="12" fill="#f2f0ff"/>
+      <rect x="3" y="2" width="10" height="2" fill="#ff4f8b"/>
+      <g fill="#221a4a">
+        <rect x="5" y="6" width="6" height="1"/><rect x="5" y="8" width="6" height="1"/>
+        <rect x="5" y="10" width="3" height="1"/>
+      </g>
     </svg>
-    <h1 style="margin-top:24px;">Level 2 &mdash; In development</h1>
-    <p style="margin:0 auto;color:var(--muted);">Quarter 2 hasn&rsquo;t started yet. This level goes live when the quarter does, and it needs Quarter&nbsp;1 cleared first.</p>
-  </section>
+    <div>
+      <p>Same rule as before: every stage needs proof, not a description. Screenshots, drafts, links, timestamps.</p>
+      <p>Fill the empty slots as the quarter goes on. Mark a stage cleared once its evidence is posted. The boss fight clears itself when you win.</p>
+    </div>
+  </div>
 
-  <section class="panel panel--warn">
-    <h2 class="ui">What will be here</h2>
-    <p>Same five stages as Level 1, with Quarter 2&rsquo;s work in them:</p>
+  <!-- ============ STAGE 1 ============ -->
+  <section class="stage" id="formal" data-stage="q2-formal">
+    <div class="stage__head">
+      <span class="stage__tag">Stage 1</span>
+      <span class="stage__pts ui">60 pts (shared)</span>
+    </div>
+    <h2>Formal writing</h2>
+    <p>Essays with the thinking behind them. Honors track: six extra essays across the year, and no essay is accepted late.</p>
+
+    <h3>Boss requirements</h3>
     <ul class="checklist">
-      <li>Six formal essays with the thinking behind each one</li>
-      <li>Informal writing &mdash; the drafts that didn&rsquo;t survive</li>
-      <li>Ten documented hours of grammar, reading, and vocabulary</li>
-      <li>Separation and learning curve, including new features on this site</li>
-      <li>Journal entry titles, five a week</li>
+      <li>Four essays in MLA format, submitted on time</li>
+      <li>&ldquo;Thinking on paper&rdquo; with each one: outlines, scratch notes, cut paragraphs</li>
+      <li>A Quarter 2 reflection that names what changed since Quarter 1</li>
+      <li>Honors essays logged: 0 of 6 so far</li>
     </ul>
+
+    <h3>Essay slots</h3>
+    <div class="slots slots--three">
+      <div class="slot"><b>Essay 1</b>Title, prompt, and links to the draft and the final.</div>
+      <div class="slot"><b>Essay 2</b>Title, prompt, and links to the draft and the final.</div>
+      <div class="slot"><b>Essay 3</b>Title, prompt, and links to the draft and the final.</div>
+      <div class="slot"><b>Essay 4</b>Title, prompt, and links to the draft and the final.</div>
+      <div class="slot"><b>Quarter 2 reflection</b>Link to the reflection.</div>
+    </div>
+
+    <button class="btn" type="button" data-complete aria-pressed="false">Mark cleared</button>
   </section>
 
-  <section class="panel">
-    <h2 class="ui">Meanwhile</h2>
-    <p><a href="quarter-1.html">Play Level 1 &#8594;</a></p>
+  <!-- ============ STAGE 2 ============ -->
+  <section class="stage" id="informal" data-stage="q2-informal">
+    <div class="stage__head">
+      <span class="stage__tag">Stage 2</span>
+      <span class="stage__pts ui">Bonus only</span>
+    </div>
+    <h2>Informal writing and classwork</h2>
+    <p>This stage only adds points, never subtracts them. Classwork, reading responses, and any essay that started and fizzled out goes here so the effort still counts.</p>
+
+    <h3>What counts</h3>
+    <ul class="checklist">
+      <li>Classwork and reading responses</li>
+      <li>Abandoned drafts, kept honestly as drafts</li>
+      <li>A line or two on why each one stalled</li>
+    </ul>
+
+    <div class="slots">
+      <div class="slot"><b>Classwork</b>Title, date, and a link.</div>
+      <div class="slot"><b>Reading response</b>Title, date, and a link.</div>
+      <div class="slot"><b>Scrapped draft</b>What it was going to be, and where it broke.</div>
+      <div class="slot"><b>Free write</b>Untitled and unedited on purpose.</div>
+    </div>
+
+    <button class="btn" type="button" data-complete aria-pressed="false">Mark cleared</button>
+  </section>
+
+  <!-- ============ STAGE 3 ============ -->
+  <section class="stage" id="sharp" data-stage="q2-sharp">
+    <div class="stage__head">
+      <span class="stage__tag">Stage 3</span>
+      <span class="stage__pts ui">Deduction risk</span>
+    </div>
+    <h2>Keeping things sharp</h2>
+    <p>Ten documented hours of grammar, reading comprehension, and vocabulary over the quarter. This stage adds nothing to the total, but thin evidence costs points.</p>
+
+    <h3>Hours logged</h3>
+    <div class="bar" role="img" aria-label="0 of 10 hours logged"><i style="width:0%"></i></div>
+    <p class="ui" style="font-size:9px;color:var(--muted);">0.0 / 10.0 hours &mdash; update the bar width above as you go</p>
+
+    <h3>Course contents</h3>
+    <table>
+      <thead>
+        <tr><th>Source</th><th>Focus</th><th>Proof</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>ReadTheory</td><td>Reading comprehension</td><td>Score screenshots</td></tr>
+        <tr><td>IXL</td><td>Agreement, pronouns, sentence construction</td><td>SmartScore screenshots</td></tr>
+        <tr><td>IXL</td><td>Phrases and clauses, parallel structure</td><td>SmartScore screenshots</td></tr>
+        <tr><td>Freerice</td><td>Vocabulary</td><td>Grain count screenshots</td></tr>
+        <tr><td>Tyrannosaurus Prep</td><td>SAT vocabulary</td><td>Session screenshots</td></tr>
+        <tr><td>Boss fight</td><td>Group quiz questions</td><td>Score and missed-question list</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Group accountability</h3>
+    <p>The group builds the course together, holds each other to it, and writes quizzes for each other. This quarter those quiz questions also become the boss fight&rsquo;s question bank.</p>
+    <div class="slots">
+      <div class="slot"><b>Group members</b>Names go here.</div>
+      <div class="slot"><b>Quiz I wrote</b>Topic, date, and who took it.</div>
+      <div class="slot"><b>Quiz I took</b>Who wrote it, and what I got wrong.</div>
+      <div class="slot"><b>Check-in log</b>When the group met and what we covered.</div>
+    </div>
+
+    <button class="btn" type="button" data-complete aria-pressed="false">Mark cleared</button>
+  </section>
+
+  <!-- ============ STAGE 4 ============ -->
+  <section class="stage" id="stretch" data-stage="q2-stretch">
+    <div class="stage__head">
+      <span class="stage__tag">Stage 4</span>
+      <span class="stage__pts ui">40 pts</span>
+    </div>
+    <h2>Separation and learning curve</h2>
+    <p>Everything past the assigned amount, and the proof that my writing changed.</p>
+
+    <h3>Evidence of the stretch</h3>
+    <ul class="checklist">
+      <li>The Stage&nbsp;5 boss fight: a playable game built in JavaScript for this portfolio</li>
+      <li>Marble notebook for class writings and blasts, photographed and posted</li>
+      <li>Journal entries on <a href="journal.html">the journal page</a></li>
+      <li>Reading past what was assigned, with notes</li>
+    </ul>
+
+    <h3>Learning curve</h3>
+    <p>What actually changed in my writing this quarter, with a before and after.</p>
+    <div class="slots">
+      <div class="slot"><b>Then</b>A paragraph from the start of Quarter 2.</div>
+      <div class="slot"><b>Now</b>The same idea, written again at the end.</div>
+      <div class="slot"><b>What changed</b>Named specifically, not &ldquo;I got better.&rdquo;</div>
+    </div>
+
+    <button class="btn" type="button" data-complete aria-pressed="false">Mark cleared</button>
+  </section>
+
+  <!-- ============ STAGE 5: BOSS FIGHT ============ -->
+  <section class="stage stage--boss" id="boss" data-stage="q2-boss" data-auto>
+    <div class="stage__head">
+      <span class="stage__tag">Stage 5</span>
+      <span class="stage__pts ui">Boss fight</span>
+    </div>
+    <h2>Syntax Invaders</h2>
+    <p>Read the prompt, then shoot the word-block that answers it. Wrong blocks fire back. Survive every round and the stage clears itself.</p>
+    <p class="boss-status ui" id="g-status">Not cleared yet</p>
+
+    <div class="arcade" id="arcade">
+      <p class="arcade__prompt" id="g-prompt">Press start to begin.</p>
+
+      <div class="arcade__screen">
+        <canvas id="g-canvas" width="480" height="560" tabindex="0"
+                role="img"
+                aria-label="Syntax Invaders game screen. Move with the arrow keys, fire with the space bar."></canvas>
+
+        <div class="arcade__overlay" id="g-overlay">
+          <h3 id="g-ov-title">Syntax Invaders</h3>
+          <p id="g-ov-text">Shoot the block with the right answer. A wrong block, a missed answer, or an enemy shot costs a life.</p>
+          <ul class="arcade__list" id="g-ov-list" hidden></ul>
+          <button class="btn" type="button" id="g-start">Press start</button>
+        </div>
+      </div>
+
+      <p class="arcade__feedback" id="g-feedback" data-kind=""></p>
+
+      <div class="arcade__pad" aria-label="On-screen controls">
+        <button class="pad-btn" type="button" data-pad="left" aria-label="Move left">&#9664;</button>
+        <button class="pad-btn pad-btn--fire" type="button" data-pad="fire" aria-label="Fire">FIRE</button>
+        <button class="pad-btn" type="button" data-pad="right" aria-label="Move right">&#9654;</button>
+      </div>
+
+      <dl class="arcade__keys">
+        <dt>Move</dt><dd>Left and right arrows, or A and D</dd>
+        <dt>Fire</dt><dd>Space bar, up arrow, or W</dd>
+        <dt>Pause</dt><dd>P or Escape</dd>
+      </dl>
+
+      <p class="sr-only" id="g-live" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="panel panel--lit">
+    <h2 class="ui">Clearing the level</h2>
+    <p>All five stages cleared unlocks Quarter&nbsp;3 on the overworld, once Quarter&nbsp;3 is built. The XP bar in the top corner tracks the whole game.</p>
     <p><a href="index.html">&#8592; Back to the overworld</a></p>
   </section>
 
 </main>
 
-<footer class="foot">Level 2 of 4 &mdash; locked</footer>
+<footer class="foot">Level 2 of 4 &mdash; Quarter 2</footer>
 
 <script src="js/game.js"></script>
+<script src="js/q2-questions.js"></script>
+<script src="js/q2-game.js"></script>
 </body>
 </html>
